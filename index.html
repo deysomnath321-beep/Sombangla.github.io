@@ -1,17 +1,283 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Health Directory</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOMBANGLA — Apps &amp; Privacy Policies</title>
+  <style>
+    :root {
+      --bg-1: #0f172a;
+      --bg-2: #1e293b;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.25), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.25), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.22), transparent 45%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      color: #f8fafc;
+      padding: 48px 18px 60px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #bae6fd;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sub {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      color: var(--text-dark);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(2, 6, 23, 0.35);
+      border-top: 5px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(2, 6, 23, 0.45);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      background: var(--icon-bg);
+      flex-shrink: 0;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .card p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1 1 110px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 10px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+      transform: scale(1.02);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Per-app accent colors */
+    .c-purple { --accent: #7c3aed; --icon-bg: #ede9fe; }
+    .c-blue   { --accent: #0284c7; --icon-bg: #e0f2fe; }
+    .c-amber  { --accent: #d97706; --icon-bg: #fef3c7; }
+    .c-rose   { --accent: #e11d48; --icon-bg: #ffe4e6; }
+    .c-green  { --accent: #059669; --icon-bg: #d1fae5; }
+    .c-indigo { --accent: #4f46e5; --icon-bg: #e0e7ff; }
+
+    footer {
+      text-align: center;
+      margin-top: 42px;
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 32px 14px 44px; }
+      .card { padding: 18px; }
+    }
+  </style>
 </head>
 <body>
-  <h2>Health Directory App</h2>
-  <p>This app helps users find nearby hospitals.</p>
+  <div class="container">
+    <header>
+      <div class="badge">Live on Google Play</div>
+      <h1>SOMBANGLA Apps</h1>
+      <p class="sub">Official Google Play Store links and Privacy Policy pages</p>
+    </header>
 
-  <h3>Privacy Policy</h3>
-  <p>
-    <a href="https://sites.google.com/d/1uCLMujuCDrxMUJ4fnpiH-Nv3Abl_1TdQ/p/1GqSTg0Sob4qk2RIGrVhXdVy52-dAd71n/edit">
-      View Privacy Policy
-    </a>
-  </p>
+    <div class="grid">
+      <div class="card c-purple">
+        <div class="card-top">
+          <div class="icon">✨</div>
+          <div>
+            <h2>AI Background Remover</h2>
+            <p>Remove image backgrounds easily</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.somnath.backgroundremover" target="_blank" rel="noopener">Play Store</a>
+          <a class="btn btn-secondary" href="./AI%20Background%20Remover/">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div class="card c-blue">
+        <div class="card-top">
+          <div class="icon">🖼️</div>
+          <div>
+            <h2>Image Compressor &amp; Resizer</h2>
+            <p>Compress and resize photos fast</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.somnath.imagecompressor" target="_blank" rel="noopener">Play Store</a>
+          <a class="btn btn-secondary" href="./Image%20Compressor%20%26%20Resizer/">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div class="card c-amber">
+        <div class="card-top">
+          <div class="icon">🧮</div>
+          <div>
+            <h2>MY CALCULATOR</h2>
+            <p>Simple &amp; fast daily calculator</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.somnath.mycalculator" target="_blank" rel="noopener">Play Store</a>
+          <a class="btn btn-secondary" href="./calculator/">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div class="card c-rose">
+        <div class="card-top">
+          <div class="icon">⏰</div>
+          <div>
+            <h2>ALARM</h2>
+            <p>Smart alarm &amp; wake-up tool</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.somnath.alam" target="_blank" rel="noopener">Play Store</a>
+          <a class="btn btn-secondary" href="./alarm/">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div class="card c-green">
+        <div class="card-top">
+          <div class="icon">🏥</div>
+          <div>
+            <h2>HEALTH DIRECTORY</h2>
+            <p>Quick access to health listings</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.somnath.healthdirectory" target="_blank" rel="noopener">Play Store</a>
+          <a class="btn btn-secondary" href="./health-directory/">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div class="card c-indigo">
+        <div class="card-top">
+          <div class="icon">📄</div>
+          <div>
+            <h2>PDF Maker</h2>
+            <p>Create &amp; manage PDF files</p>
+          </div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.somnath.pdfmaker" target="_blank" rel="noopener">Play Store</a>
+          <a class="btn btn-secondary" href="./pdf-maker/">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      &copy; 2026 SOMBANGLA. All rights reserved.
+    </footer>
+  </div>
 </body>
 </html>
